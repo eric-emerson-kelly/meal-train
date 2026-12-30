@@ -13,54 +13,126 @@
   .card h2 { font-size: 18px; margin: 0 0 10px; }
   .night { border-bottom: 1px solid #eee7da; padding: 12px 0; }
   .night:last-child { border-bottom: none; }
-  .night .d { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .night .d { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+  .night .s { font-size: 14px; color: #8a6d1f; font-weight: 600; margin-bottom: 8px; }
   .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
+  .btn { display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
   .btn-food { background: #c0392b; color: #fff; }
   .btn-cook { background: #fff; color: #232323; border: 1.5px solid #232323; }
   .alert { background: #fdf0ec; border: 1px solid #eec9bd; }
   ul { margin: 6px 0 6px 18px; padding: 0; line-height: 1.5; }
   .addr { font-size: 17px; font-weight: 600; }
   .foot { color: #666; font-size: 14px; text-align: center; margin-top: 24px; line-height: 1.5; }
+  .thanks { display: none; background: #eaf5ea; border: 1px solid #b9dcb9; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; font-size: 16px; }
+  form.claim { display: none; margin-top: 10px; background: #faf7f1; border: 1px solid #e3ded4; border-radius: 10px; padding: 12px; }
+  form.claim.open { display: block; }
+  form.claim label { display: block; font-size: 14px; font-weight: 600; margin: 8px 0 4px; }
+  form.claim input, form.claim select { width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px; border: 1px solid #cfc8ba; border-radius: 8px; }
+  form.claim button { margin-top: 12px; width: 100%; background: #232323; color: #fff; border: none; font-size: 16px; font-weight: 700; padding: 12px; border-radius: 10px; cursor: pointer; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Meal Train — David's Family</h1>
-  <div class="sub">David's daughter Calla was just diagnosed with type 1 diabetes. We're covering dinners every other day so the family can focus on her. <b>Pick a night below and tap a button — send food, or claim the night and cook.</b> Organized by Eric Kelly.</div>
+  <div class="sub">David's daughter Calla was just diagnosed with type 1 diabetes. We're covering dinners every other day so the family can focus on her. <b>Pick a night below — tap "Send food" to order delivery for them, or "I'll cook" to claim the night right here.</b> Organized by Eric Kelly.</div>
+
+  <div class="thanks" id="thanks"><b>You're locked in — thank you!</b> Your claim went to Eric, and this page will show your name on your night. Entry QR code gets coordinated with David before your night.</div>
 
   <div class="card">
     <h2>Pick a night — drop-off around 5:00 PM</h2>
 
-    <div class="night"><div class="d">Sat, Jan 2</div><div class="btns">
+    <div class="night"><div class="d">Sat, Jan 2</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f1')">I'll cook this night</button></div>
+      <form class="claim" id="f1" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Sat Jan 2">
+        <input type="hidden" name="Night" value="Sat, Jan 2">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Sat, Jan 2</button>
+      </form></div>
 
-    <div class="night"><div class="d">Mon, Jan 4</div><div class="btns">
+    <div class="night"><div class="d">Mon, Jan 4</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f2')">I'll cook this night</button></div>
+      <form class="claim" id="f2" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Mon Jan 4">
+        <input type="hidden" name="Night" value="Mon, Jan 4">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Mon, Jan 4</button>
+      </form></div>
 
-    <div class="night"><div class="d">Wed, Jan 6</div><div class="btns">
+    <div class="night"><div class="d">Wed, Jan 6</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f3')">I'll cook this night</button></div>
+      <form class="claim" id="f3" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Wed Jan 6">
+        <input type="hidden" name="Night" value="Wed, Jan 6">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Wed, Jan 6</button>
+      </form></div>
 
-    <div class="night"><div class="d">Fri, Jan 8</div><div class="btns">
+    <div class="night"><div class="d">Fri, Jan 8</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f4')">I'll cook this night</button></div>
+      <form class="claim" id="f4" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Fri Jan 8">
+        <input type="hidden" name="Night" value="Fri, Jan 8">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Fri, Jan 8</button>
+      </form></div>
 
-    <div class="night"><div class="d">Sun, Jan 10</div><div class="btns">
+    <div class="night"><div class="d">Sun, Jan 10</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f5')">I'll cook this night</button></div>
+      <form class="claim" id="f5" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Sun Jan 10">
+        <input type="hidden" name="Night" value="Sun, Jan 10">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Sun, Jan 10</button>
+      </form></div>
 
-    <div class="night"><div class="d">Tue, Jan 12</div><div class="btns">
+    <div class="night"><div class="d">Tue, Jan 12</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f6')">I'll cook this night</button></div>
+      <form class="claim" id="f6" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Tue Jan 12">
+        <input type="hidden" name="Night" value="Tue, Jan 12">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Tue, Jan 12</button>
+      </form></div>
 
-    <div class="night"><div class="d">Thu, Jan 14</div><div class="btns">
+    <div class="night"><div class="d">Thu, Jan 14</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+      <button class="btn btn-cook" onclick="toggleForm('f7')">I'll cook this night</button></div>
+      <form class="claim" id="f7" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Meal Train claim — Thu Jan 14">
+        <input type="hidden" name="Night" value="Thu, Jan 14">
+        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name</label><input name="Name" required>
+        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
+        <button type="submit">Claim Thu, Jan 14</button>
+      </form></div>
 
-    <p id="claim" style="margin:14px 0 0;line-height:1.45;"><b>Claiming a night?</b> Reply in the group chat with your date so Eric's agent locks it in here. Ordering instead? Deliver to the address below, scheduled for ~5:00 PM on your night. Other family favorites: BBQ, and Rudino's Pizza &amp; Grinders on Uber Eats (great for the family — not for Calla).</p>
+    <p style="margin:14px 0 0;line-height:1.45;">Ordering delivery instead? Send it to the address below, scheduled for ~5:00 PM on your night. Other family favorites: BBQ, and Rudino's Pizza &amp; Grinders on Uber Eats (great for the family — not for Calla).</p>
   </div>
 
   <div class="card alert">
@@ -84,5 +156,12 @@
 
   <div class="foot">Thank you for showing up for them.<br>Questions — ask Eric.</div>
 </div>
+<script>
+  function toggleForm(id) {
+    document.querySelectorAll('form.claim').forEach(function(f){ if (f.id !== id) f.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  if (window.location.hash === '#thanks') { document.getElementById('thanks').style.display = 'block'; }
+</script>
 </body>
 </html>
