@@ -11,29 +11,56 @@
   .sub { color: #555; font-size: 16px; line-height: 1.45; margin-bottom: 20px; }
   .card { background: #fff; border: 1px solid #e3ded4; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
   .card h2 { font-size: 18px; margin: 0 0 10px; }
-  .date { display: flex; justify-content: space-between; padding: 10px 2px; border-bottom: 1px solid #eee7da; font-size: 16px; }
-  .date:last-child { border-bottom: none; }
-  .open { color: #8a6d1f; font-weight: 600; }
+  .night { border-bottom: 1px solid #eee7da; padding: 12px 0; }
+  .night:last-child { border-bottom: none; }
+  .night .d { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
+  .btn-food { background: #c0392b; color: #fff; }
+  .btn-cook { background: #fff; color: #232323; border: 1.5px solid #232323; }
   .alert { background: #fdf0ec; border: 1px solid #eec9bd; }
   ul { margin: 6px 0 6px 18px; padding: 0; line-height: 1.5; }
+  .addr { font-size: 17px; font-weight: 600; }
   .foot { color: #666; font-size: 14px; text-align: center; margin-top: 24px; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Meal Train — David's Family</h1>
-  <div class="sub">David's daughter Calla was just diagnosed with type 1 diabetes. We're covering dinners every other day so the family can focus on her. Organized by Eric Kelly.</div>
+  <div class="sub">David's daughter Calla was just diagnosed with type 1 diabetes. We're covering dinners every other day so the family can focus on her. <b>Pick a night below and tap a button — send food, or claim the night and cook.</b> Organized by Eric Kelly.</div>
 
   <div class="card">
-    <h2>Dinner dates — drop-off around 5:00 PM</h2>
-    <div class="date"><span>Sat, Jan 2</span><span class="open">Open</span></div>
-    <div class="date"><span>Mon, Jan 4</span><span class="open">Open</span></div>
-    <div class="date"><span>Wed, Jan 6</span><span class="open">Open</span></div>
-    <div class="date"><span>Fri, Jan 8</span><span class="open">Open</span></div>
-    <div class="date"><span>Sun, Jan 10</span><span class="open">Open</span></div>
-    <div class="date"><span>Tue, Jan 12</span><span class="open">Open</span></div>
-    <div class="date"><span>Thu, Jan 14</span><span class="open">Open</span></div>
-    <p style="margin:12px 0 0;line-height:1.45;">To claim a night, reply in the group chat with your date — or cook, send a DoorDash order, or drop a gift card. Eric's agent keeps the master list.</p>
+    <h2>Pick a night — drop-off around 5:00 PM</h2>
+
+    <div class="night"><div class="d">Sat, Jan 2</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Mon, Jan 4</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Wed, Jan 6</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Fri, Jan 8</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Sun, Jan 10</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Tue, Jan 12</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <div class="night"><div class="d">Thu, Jan 14</div><div class="btns">
+      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
+      <a class="btn btn-cook" href="#claim">I'll cook this night</a></div></div>
+
+    <p id="claim" style="margin:14px 0 0;line-height:1.45;"><b>Claiming a night?</b> Reply in the group chat with your date so Eric's agent locks it in here. Ordering instead? Deliver to the address below, scheduled for ~5:00 PM on your night. Other family favorites: BBQ, and Rudino's Pizza &amp; Grinders on Uber Eats (great for the family — not for Calla).</p>
   </div>
 
   <div class="card alert">
@@ -41,25 +68,17 @@
     <ul>
       <li><b>NO dairy and NO gluten</b> in anything Calla eats.</li>
       <li>Every meal needs <b>carb counts and a full ingredient list</b> so her parents can dose her insulin.</li>
-      <li>Safe favorite for Calla: naked unbreaded chicken wings.</li>
+      <li>Safe favorite for Calla: naked unbreaded chicken wings (Army City has wings — order them plain).</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>Drop-off</h2>
+    <h2>Deliver / drop off here</h2>
+    <div class="addr">120 Riviera Lane, Sanford, NC 27332</div>
     <ul>
-      <li>Sanford, NC — around 5:00 PM on your night.</li>
+      <li>Around 5:00 PM on your night.</li>
       <li><b>Drop-off only</b> — please don't visit; the family needs rest.</li>
-      <li>The neighborhood is gated. An entry QR code is coordinated with David before your night.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Good picks</h2>
-    <ul>
-      <li>BBQ works for everyone in the family.</li>
-      <li>Army City Gyros — a family favorite.</li>
-      <li>Rudinos — normal pizza or calzone is great for the rest of the family (not for Calla).</li>
+      <li>The neighborhood is gated. An entry QR code is coordinated with David before your night — check the group chat.</li>
     </ul>
   </div>
 
