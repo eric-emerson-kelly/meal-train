@@ -15,6 +15,8 @@
   .night:last-child { border-bottom: none; }
   .night .d { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
   .night .s { font-size: 14px; color: #8a6d1f; font-weight: 600; margin-bottom: 8px; }
+  .night.booked { opacity: .75; }
+  .night.booked .s { color: #2e7d32; font-size: 15px; }
   .btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn { display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
   .btn-food { background: #c0392b; color: #fff; }
@@ -36,23 +38,12 @@
   <h1>Meal Train — David's Family</h1>
   <div class="sub">David's daughter Calla was just diagnosed with type 1 diabetes. We're covering dinners every other day so the family can focus on her. <b>Pick a night below — tap "Send food" to order delivery for them, or "I'll cook" to claim the night right here.</b> Organized by Eric Kelly.</div>
 
-  <div class="thanks" id="thanks"><b>You're locked in — thank you!</b> Your claim went to Eric, and this page will show your name on your night. Entry QR code gets coordinated with David before your night.</div>
+  <div class="thanks" id="thanks"><b>Claim sent — pending confirmation. Thank you!</b> Your claim went to Eric. Once he confirms it, this page will show your night as BOOKED with your name so nobody else picks it. Entry QR code gets coordinated with David before your night.</div>
 
   <div class="card">
     <h2>Pick a night — drop-off around 5:00 PM</h2>
 
-    <div class="night"><div class="d">Sat, Jan 2</div><div class="s">Open</div><div class="btns">
-      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <button class="btn btn-cook" onclick="toggleForm('f1')">I'll cook this night</button></div>
-      <form class="claim" id="f1" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Meal Train claim — Sat Jan 2">
-        <input type="hidden" name="Night" value="Sat, Jan 2">
-        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
-        <input type="hidden" name="_captcha" value="false">
-        <label>Your name</label><input name="Name" required>
-        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
-        <button type="submit">Claim Sat, Jan 2</button>
-      </form></div>
+    <div class="night booked"><div class="d">Sat, Jan 2</div><div class="s">BOOKED — Aaron Heffelfinger (Army City Steak and Gyro)</div></div>
 
     <div class="night"><div class="d">Mon, Jan 4</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
@@ -67,18 +58,7 @@
         <button type="submit">Claim Mon, Jan 4</button>
       </form></div>
 
-    <div class="night"><div class="d">Wed, Jan 6</div><div class="s">Open</div><div class="btns">
-      <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
-      <button class="btn btn-cook" onclick="toggleForm('f3')">I'll cook this night</button></div>
-      <form class="claim" id="f3" action="https://formsubmit.co/e.emerson.kelly@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Meal Train claim — Wed Jan 6">
-        <input type="hidden" name="Night" value="Wed, Jan 6">
-        <input type="hidden" name="_next" value="https://eric-emerson-kelly.github.io/meal-train/#thanks">
-        <input type="hidden" name="_captcha" value="false">
-        <label>Your name</label><input name="Name" required>
-        <label>What are you bringing? (with carb counts + ingredients for Calla)</label><input name="Bringing">
-        <button type="submit">Claim Wed, Jan 6</button>
-      </form></div>
+    <div class="night booked"><div class="d">Wed, Jan 6</div><div class="s">BOOKED — Natalie Taylor</div></div>
 
     <div class="night"><div class="d">Fri, Jan 8</div><div class="s">Open</div><div class="btns">
       <a class="btn btn-food" href="https://www.doordash.com/store/Army-city-steak-and-gyro-Spring-Lake-1560775">Send food — DoorDash</a>
@@ -132,7 +112,8 @@
         <button type="submit">Claim Thu, Jan 14</button>
       </form></div>
 
-    <p style="margin:14px 0 0;line-height:1.45;">Ordering delivery instead? Send it to the address below, scheduled for ~5:00 PM on your night. Other family favorites: BBQ, and Rudino's Pizza &amp; Grinders on Uber Eats (great for the family — not for Calla).</p>
+    <p style="margin:14px 0 0;line-height:1.45;"><b>How claiming works:</b> tap "I'll cook this night," send your name, and your claim goes to Eric. Once confirmed, your night shows BOOKED with your name here so nobody else picks it.</p>
+    <p style="margin:10px 0 0;line-height:1.45;">Ordering delivery instead? Send it to the address below, scheduled for ~5:00 PM on your night. Other family favorites: BBQ, and Rudino's Pizza &amp; Grinders on Uber Eats (great for the family — not for Calla).</p>
   </div>
 
   <div class="card alert">
